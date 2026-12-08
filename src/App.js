@@ -93,7 +93,17 @@ function App() {
     <nav className={`navbar ${active !== "home" ? "navbar-scrolled" : ""}`} data-testid="main-navigation">
       <button className="brand" onClick={() => scrollTo("home")} data-testid="brand-home-link"><span>S</span>HABARISH<span className="brand-dot">.</span></button>
       <div className="desktop-nav">{navItems.map((item, i) => <button key={item} className={active === item ? "active" : ""} onClick={() => scrollTo(item)} data-testid={`nav-${item}-link`}><span>0{i + 1}</span>{item}</button>)}</div>
-      <a className="resume-btn" href="#resume" data-testid="resume-download-button"><FileText size={14} /> Resume <ArrowUpRight size={14} /></a>
+      <a
+  className="resume-btn"
+  href="/SHABARISH-RESUME.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  data-testid="resume-download-button"
+>
+  <FileText size={14} />
+  Resume
+  <ArrowUpRight size={14} />
+</a>
       <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)} data-testid="mobile-menu-toggle">{menuOpen ? <X /> : <Menu />}</button>
     </nav>
     <AnimatePresence>{menuOpen && <motion.div className="mobile-nav" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} data-testid="mobile-navigation">{navItems.map((item) => <button key={item} onClick={() => scrollTo(item)} data-testid={`mobile-nav-${item}-link`}>{item}<ArrowUpRight size={16} /></button>)}</motion.div>}</AnimatePresence>
